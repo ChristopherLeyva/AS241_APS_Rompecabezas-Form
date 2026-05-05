@@ -1,0 +1,15 @@
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.animated-bg {
+    background: linear-gradient(-45deg, #1e3a8a, #9333ea, #ec4899, #3b82f6);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+#card {
+    perspective: 1000px;
+}
