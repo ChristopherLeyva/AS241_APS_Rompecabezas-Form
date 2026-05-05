@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario 3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .animated-bg {
+            background: linear-gradient(-45deg, #1e3a8a, #9333ea, #ec4899, #3b82f6);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        #card {
+            perspective: 1000px;
+        }
+    </style>
+</head>
+<body class="animated-bg flex items-center justify-center h-screen overflow-hidden">
+
+<div id="card" class="bg-white/90 backdrop-blur-sm p-10 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] transform transition-transform duration-200 w-96 border border-white/20">
+    
+    <h2 class="text-3xl font-extrabold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
+        Bienvenido
+    </h2>
+
+    <p class="text-gray-500 text-center mb-8">Ingresa tu nombre para comenzar la experiencia.</p>
+
+    <form method="POST" class="space-y-4">
+        <div class="relative">
+            <input 
+                type="text" 
+                name="nombre" 
+                placeholder="Tu nombre"
+                class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all placeholder:text-gray-400"
+                required
+            >
+        </div>
+        <button class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4 rounded-xl font-bold text-lg hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all">
+            Enviar Registro
+        </button>
+    </form>
+
+    {% if mensaje %}
+        <div class="mt-6 p-4 bg-green-50 rounded-xl border border-green-100">
+            <p class="text-green-600 text-center font-medium">{{ mensaje }}</p>
+        </div>
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='js/effect.js') }}"></script>
+
+</body>
+</html>
