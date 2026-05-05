@@ -5,23 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulario 3D</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
-        .animated-bg {
-            background: linear-gradient(-45deg, #1e3a8a, #9333ea, #ec4899, #3b82f6);
-            background-size: 400% 400%;
-            animation: gradientBG 10s ease infinite;
-        }
-
-        #card {
-            perspective: 1000px;
-        }
-    </style>
 </head>
 <body class="animated-bg flex items-center justify-center h-screen overflow-hidden">
 
